@@ -178,6 +178,63 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 1.5rem;
     }
+    /* Trial game: round row, scoreboard tiles, your-turn box */
+    .round-row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .sb-label { margin-bottom: 0.75rem; }
+    #trial-scoreboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .pcard { padding: 1rem; border-radius: 0.5rem; border: 2px solid #16a34a; background: #f0fdf4; min-width: 0; }
+    .pcard.banked { border-color: #d1d5db; background: #f9fafb; }
+    .phead { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; min-width: 0; }
+    .phead .color-dot { flex: none; }
+    .pname { font-size: 1.125rem; font-weight: bold; overflow-wrap: anywhere; }
+    .pcard.banked .pname { font-weight: normal; }
+    .score { font-size: 1.75rem; font-weight: 700; color: #15803d; font-variant-numeric: tabular-nums; }
+    .banked-note { font-size: 0.875rem; color: #6b7280; margin-top: 0.25rem; }
+    #trial-playing { background: #dbeafe; padding: 1.5rem; border-radius: 0.5rem; border: 2px solid #3b82f6; }
+    .turn-info { margin-bottom: 1rem; }
+    .turn-title { font-size: 1.5rem; margin-bottom: 1rem; }
+    .turn-total-line { font-size: 1.125rem; margin-bottom: 0.5rem; }
+    #trial-turn-total { font-weight: 700; font-size: 1.75rem; color: #15803d; }
+    .turn-meta { font-size: 0.875rem; color: #4b5563; }
+    .turn-btns { display: flex; gap: 1rem; }
+    .turn-btns .btn { flex: 1; font-size: 1.25rem; padding: 1rem; }
+    /* Compact tiles: many players, or a phone-sized screen */
+    #trial-scoreboard.many { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.5rem; }
+    #trial-scoreboard.many .pcard { padding: 0.375rem 0.625rem; }
+    #trial-scoreboard.many .phead { margin-bottom: 0.125rem; }
+    #trial-scoreboard.many .pname { font-size: 0.9375rem; }
+    #trial-scoreboard.many .score { font-size: 1.375rem; line-height: 1.2; }
+    #trial-scoreboard.many .srow { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+    #trial-scoreboard.many .banked-note { margin-top: 0; font-size: 0.8125rem; }
+    @media (max-width: 600px), (max-height: 500px) {
+      .game-card { padding: 1rem; }
+      .round-row { margin-bottom: 0.5rem; }
+      .round-row h2 { font-size: 1.25rem; white-space: nowrap; }
+      #trial-scoreboard .phead { gap: 0.375rem; }
+      #trial-scoreboard .color-dot { width: 0.625rem; height: 0.625rem; }
+      .round-row .end-btn { padding: 0.5rem 1rem; min-height: 40px; }
+      .sb-label { margin-bottom: 0.375rem; font-size: 1rem; }
+      #trial-scoreboard, #trial-scoreboard.many { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.375rem; margin-bottom: 0.75rem; }
+      #trial-scoreboard .pcard, #trial-scoreboard.many .pcard { padding: 0.3rem 0.5rem; }
+      #trial-scoreboard .phead { margin-bottom: 0; }
+      #trial-scoreboard .pname, #trial-scoreboard.many .pname { font-size: 0.875rem; }
+      #trial-scoreboard .score, #trial-scoreboard.many .score { font-size: 1.25rem; line-height: 1.2; }
+      #trial-scoreboard .srow { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+      #trial-scoreboard .banked-note { margin-top: 0; font-size: 0.8125rem; }
+      #trial-playing { padding: 0.75rem 1rem; }
+      .turn-info { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.75rem; margin-bottom: 0.625rem; }
+      .turn-title { font-size: 1.25rem; margin-bottom: 0; }
+      .turn-total-line { margin-bottom: 0; }
+      .turn-meta { flex-basis: 100%; }
+      .turn-btns { gap: 0.75rem; }
+      .turn-btns .btn { padding: 0.75rem; }
+    }
+    /* Sideways phone: put the turn info beside the buttons */
+    @media (max-height: 500px) and (min-width: 560px) {
+      #trial-playing { display: flex; align-items: center; gap: 1rem; }
+      .turn-info { flex: 1; margin-bottom: 0; }
+      .turn-btns { flex: 1; }
+    }
     /* Phone widths: keep everything inside the screen (no sideways scroll) */
     @media (max-width: 600px) {
       body { padding: 1rem; }
@@ -185,6 +242,18 @@
       .tab { min-width: 0; padding: 0.75rem 0.25rem; }
       .checkbox-list, .species-list { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
       .dice-stats { grid-template-columns: 1fr; }
+    }
+    /* Very narrow or short phones (iPhone SE, sideways): tighter edges so names stay on one line */
+    @media (max-width: 360px), (max-height: 500px) {
+      body { padding: 0.5rem; }
+      .game-card { padding: 0.75rem 0.5rem; }
+      #trial-scoreboard .pcard, #trial-scoreboard.many .pcard { padding: 0.25rem 0.375rem; }
+      #trial-scoreboard .pname, #trial-scoreboard.many .pname { font-size: 0.8125rem; }
+      .turn-meta { flex-basis: auto; }
+      #trial-playing { padding: 0.625rem 0.75rem; }
+      .turn-info { margin-bottom: 0.5rem; }
+      #trial-turn-total { font-size: 1.5rem; }
+      .turn-btns .btn { font-size: 1.125rem; padding: 0.625rem 0.5rem; white-space: nowrap; }
     }
   </style>
 </head>
@@ -306,14 +375,14 @@
       </div>
 
       <div id="trial-game" class="hidden">
-        <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <div class="card game-card">
+          <div class="round-row">
             <h2 style="margin: 0;">Round <span id="trial-round">1</span> / 10</h2>
-            <button class="btn" style="background: #ef4444; color: white;" onclick="endTrialGame()">End Game</button>
+            <button class="btn end-btn" style="background: #ef4444; color: white;" onclick="endTrialGame()">End Game</button>
           </div>
 
-          <h3 style="margin-bottom: 0.75rem;">Scoreboard</h3>
-          <div id="trial-scoreboard" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+          <h3 class="sb-label">Scoreboard</h3>
+          <div id="trial-scoreboard">
           </div>
 
           <div id="trial-game-over" class="hidden" style="background: linear-gradient(to right, #fef3c7, #fde68a); padding: 2rem; border-radius: 0.5rem; text-align: center;">
@@ -321,18 +390,18 @@
             <div id="trial-final-results"></div>
           </div>
 
-          <div id="trial-playing" style="background: #dbeafe; padding: 1.5rem; border-radius: 0.5rem; border: 2px solid #3b82f6;">
-            <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Your Turn!</h3>
-            <div style="margin-bottom: 1rem;">
-              <p style="font-size: 1.125rem; margin-bottom: 0.5rem;">
-                Current Turn Total: <span id="trial-turn-total" style="font-weight: 700; font-size: 1.75rem; color: #15803d;">0</span>
+          <div id="trial-playing">
+            <div class="turn-info">
+              <h3 class="turn-title">Your Turn!</h3>
+              <p class="turn-total-line">
+                Current Turn Total: <span id="trial-turn-total">0</span>
               </p>
-              <p style="font-size: 0.875rem; color: #4b5563;">Rolls this turn: <span id="trial-roll-count">0</span></p>
-              <p id="trial-last-roll" style="font-size: 0.875rem; color: #4b5563;"></p>
+              <p class="turn-meta">Rolls this turn: <span id="trial-roll-count">0</span></p>
+              <p id="trial-last-roll" class="turn-meta"></p>
             </div>
-            <div style="display: flex; gap: 1rem;">
-              <button class="btn btn-primary" onclick="rollInTrial()" style="flex: 1; background: #3b82f6; font-size: 1.25rem; padding: 1rem;">Roll Dice</button>
-              <button class="btn btn-primary" onclick="bankInTrial()" id="trial-bank-btn" disabled style="flex: 1; font-size: 1.25rem; padding: 1rem;">Bank (0)</button>
+            <div class="turn-btns">
+              <button class="btn btn-primary" onclick="rollInTrial()" style="background: #3b82f6;">Roll Dice</button>
+              <button class="btn btn-primary" onclick="bankInTrial()" id="trial-bank-btn" disabled>Bank (0)</button>
             </div>
           </div>
 
@@ -959,6 +1028,8 @@
       document.getElementById('trial-game').classList.remove('hidden');
       updateTrialDisplay();
       updateDiceStats();
+      // Bring the game to the top of the screen so the scores and Roll/Bank are all in view
+      document.getElementById('trial-game').scrollIntoView({ block: 'start' });
     }
 
     function updateTrialDisplay() {
@@ -976,20 +1047,21 @@
       trialGame.players.forEach(p => {
         const hasBanked = trialGame.banked.has(p.id);
         const card = document.createElement('div');
-        card.style.padding = '1rem';
-        card.style.borderRadius = '0.5rem';
-        card.style.border = hasBanked ? '2px solid #d1d5db' : '2px solid #16a34a';
-        card.style.background = hasBanked ? '#f9fafb' : '#f0fdf4';
+        card.className = 'pcard' + (hasBanked ? ' banked' : '');
         card.innerHTML = `
-          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+          <div class="phead">
             <span class="color-dot" style="background-color: ${p.color};"></span>
-            <h3 style="font-size: 1.125rem; font-weight: ${hasBanked ? 'normal' : 'bold'};">${p.name}</h3>
+            <h3 class="pname">${p.name}</h3>
           </div>
-          <p style="font-size: 1.75rem; font-weight: 700; color: #15803d;">${trialGame.scores[p.id]}</p>
-          ${hasBanked ? '<p style="font-size: 0.875rem; color: #6b7280; margin-top: 0.25rem;">✓ Banked</p>' : ''}
+          <div class="srow">
+            <p class="score">${trialGame.scores[p.id]}</p>
+            ${hasBanked ? '<p class="banked-note">✓ Banked</p>' : ''}
+          </div>
         `;
         scoreboard.appendChild(card);
       });
+      // Many players: compact tiles so the whole table and the Roll/Bank buttons fit on one screen
+      scoreboard.classList.toggle('many', trialGame.players.length > 4);
 
       if (trialGame.gameOver) {
         document.getElementById('trial-playing').classList.add('hidden');
